@@ -8,16 +8,13 @@ work at the register level and debugging problems down to their root cause.
 
 ## 🔧 Featured project: [STM32 Bare-Metal Firmware](https://github.com/yoelchemla/stm32-bare-metal)
 
-Firmware for the STM32F405 (ARM Cortex-M4), written from scratch in C with no HAL, no vendor
-libraries and no C standard library. It runs on an emulated board in QEMU, so anyone can build
-and test it without hardware.
+Bare-metal C firmware for the STM32F405 (ARM Cortex-M4): no HAL, no vendor libraries, no libc. It runs in QEMU, so anyone can build and test it without hardware.
 
-- Hand-written startup code, vector table and linker script
-- Register-level drivers: UART with interrupt-driven receive into a ring buffer, and a SysTick
-  timer that stays correct across counter wraparound
-- Command shell over UART, including `peek` / `poke` for live register and memory access
-- HardFault handler that prints a decoded crash report (PC, CFSR, BFAR, HFSR)
-- 34 pytest tests that boot the firmware in QEMU, with CI on GitHub Actions
+Hand-written startup code, vector table and linker script
+Register-level drivers: interrupt-driven UART with a ring buffer, and a wraparound-safe SysTick timer
+UART command shell with peek/poke for live register access
+HardFault handler that prints a decoded crash report
+34 pytest tests in QEMU, run in CI on GitHub Actions
 
 ## 🤝 Open-source contributions
 
